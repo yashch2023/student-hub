@@ -14,7 +14,195 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      attendance: {
+        Row: {
+          course_id: string
+          created_at: string | null
+          date: string
+          id: string
+          notes: string | null
+          status: string
+          student_id: string
+          updated_at: string | null
+        }
+        Insert: {
+          course_id: string
+          created_at?: string | null
+          date?: string
+          id?: string
+          notes?: string | null
+          status: string
+          student_id: string
+          updated_at?: string | null
+        }
+        Update: {
+          course_id?: string
+          created_at?: string | null
+          date?: string
+          id?: string
+          notes?: string | null
+          status?: string
+          student_id?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "attendance_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "attendance_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      courses: {
+        Row: {
+          course_code: string
+          created_at: string | null
+          credits: number
+          description: string | null
+          id: string
+          instructor: string | null
+          name: string
+          schedule: string | null
+          status: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          course_code: string
+          created_at?: string | null
+          credits?: number
+          description?: string | null
+          id?: string
+          instructor?: string | null
+          name: string
+          schedule?: string | null
+          status?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          course_code?: string
+          created_at?: string | null
+          credits?: number
+          description?: string | null
+          id?: string
+          instructor?: string | null
+          name?: string
+          schedule?: string | null
+          status?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      grades: {
+        Row: {
+          assignment_name: string
+          course_id: string
+          created_at: string | null
+          feedback: string | null
+          grade_letter: string | null
+          graded_date: string | null
+          id: string
+          max_score: number | null
+          score: number
+          student_id: string
+          submission_date: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          assignment_name: string
+          course_id: string
+          created_at?: string | null
+          feedback?: string | null
+          grade_letter?: string | null
+          graded_date?: string | null
+          id?: string
+          max_score?: number | null
+          score: number
+          student_id: string
+          submission_date?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          assignment_name?: string
+          course_id?: string
+          created_at?: string | null
+          feedback?: string | null
+          grade_letter?: string | null
+          graded_date?: string | null
+          id?: string
+          max_score?: number | null
+          score?: number
+          student_id?: string
+          submission_date?: string | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "grades_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "grades_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      students: {
+        Row: {
+          address: string | null
+          created_at: string | null
+          date_of_birth: string | null
+          email: string
+          enrollment_date: string | null
+          id: string
+          name: string
+          phone: string | null
+          status: string | null
+          student_id: string
+          updated_at: string | null
+        }
+        Insert: {
+          address?: string | null
+          created_at?: string | null
+          date_of_birth?: string | null
+          email: string
+          enrollment_date?: string | null
+          id?: string
+          name: string
+          phone?: string | null
+          status?: string | null
+          student_id: string
+          updated_at?: string | null
+        }
+        Update: {
+          address?: string | null
+          created_at?: string | null
+          date_of_birth?: string | null
+          email?: string
+          enrollment_date?: string | null
+          id?: string
+          name?: string
+          phone?: string | null
+          status?: string | null
+          student_id?: string
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
