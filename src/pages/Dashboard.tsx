@@ -1,7 +1,14 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Users, BookOpen, ClipboardCheck, TrendingUp } from "lucide-react";
+import { StudentFormDialog } from "@/components/StudentFormDialog";
+import { CourseFormDialog } from "@/components/CourseFormDialog";
+import { AttendanceFormDialog } from "@/components/AttendanceFormDialog";
+import { GradeFormDialog } from "@/components/GradeFormDialog";
+import { useState } from "react";
 
 const Dashboard = () => {
+  const [openDialog, setOpenDialog] = useState<string | null>(null);
+
   const stats = [
     { title: "Total Students", value: "1,234", icon: Users, color: "text-primary" },
     { title: "Active Courses", value: "48", icon: BookOpen, color: "text-accent" },
@@ -63,19 +70,31 @@ const Dashboard = () => {
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 gap-3">
-                <button className="p-4 border border-border rounded-lg hover:bg-muted transition-colors duration-200 text-left">
+                <button 
+                  onClick={() => setOpenDialog("student")}
+                  className="p-4 border border-border rounded-lg hover:bg-muted transition-colors duration-200 text-left"
+                >
                   <Users className="h-5 w-5 text-primary mb-2" />
                   <p className="text-sm font-medium">Add Student</p>
                 </button>
-                <button className="p-4 border border-border rounded-lg hover:bg-muted transition-colors duration-200 text-left">
+                <button 
+                  onClick={() => setOpenDialog("course")}
+                  className="p-4 border border-border rounded-lg hover:bg-muted transition-colors duration-200 text-left"
+                >
                   <BookOpen className="h-5 w-5 text-accent mb-2" />
                   <p className="text-sm font-medium">New Course</p>
                 </button>
-                <button className="p-4 border border-border rounded-lg hover:bg-muted transition-colors duration-200 text-left">
+                <button 
+                  onClick={() => setOpenDialog("attendance")}
+                  className="p-4 border border-border rounded-lg hover:bg-muted transition-colors duration-200 text-left"
+                >
                   <ClipboardCheck className="h-5 w-5 text-success mb-2" />
                   <p className="text-sm font-medium">Mark Attendance</p>
                 </button>
-                <button className="p-4 border border-border rounded-lg hover:bg-muted transition-colors duration-200 text-left">
+                <button 
+                  onClick={() => setOpenDialog("grades")}
+                  className="p-4 border border-border rounded-lg hover:bg-muted transition-colors duration-200 text-left"
+                >
                   <TrendingUp className="h-5 w-5 text-info mb-2" />
                   <p className="text-sm font-medium">Enter Grades</p>
                 </button>
@@ -83,6 +102,23 @@ const Dashboard = () => {
             </CardContent>
           </Card>
         </div>
+
+        <StudentFormDialog 
+          open={openDialog === "student"} 
+          onOpenChange={(open) => !open && setOpenDialog(null)} 
+        />
+        <CourseFormDialog 
+          open={openDialog === "course"} 
+          onOpenChange={(open) => !open && setOpenDialog(null)} 
+        />
+        <AttendanceFormDialog 
+          open={openDialog === "attendance"} 
+          onOpenChange={(open) => !open && setOpenDialog(null)} 
+        />
+        <GradeFormDialog 
+          open={openDialog === "grades"} 
+          onOpenChange={(open) => !open && setOpenDialog(null)} 
+        />
       </div>
     </div>
   );
