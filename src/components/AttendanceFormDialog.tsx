@@ -23,8 +23,15 @@ const attendanceSchema = z.object({
 
 type AttendanceFormData = z.infer<typeof attendanceSchema>;
 
-export const AttendanceFormDialog = () => {
-  const [open, setOpen] = useState(false);
+interface AttendanceFormDialogProps {
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+}
+
+export const AttendanceFormDialog = ({ open: controlledOpen, onOpenChange }: AttendanceFormDialogProps = {}) => {
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = controlledOpen !== undefined ? controlledOpen : internalOpen;
+  const setOpen = onOpenChange || setInternalOpen;
   const { addAttendance } = useAttendance();
   const { students } = useStudents();
   const { courses } = useCourses();
@@ -53,12 +60,14 @@ export const AttendanceFormDialog = () => {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button className="gap-2">
-          <Calendar className="h-4 w-4" />
-          Mark Attendance
-        </Button>
-      </DialogTrigger>
+      {controlledOpen === undefined && (
+        <DialogTrigger asChild>
+          <Button className="gap-2">
+            <Calendar className="h-4 w-4" />
+            Mark Attendance
+          </Button>
+        </DialogTrigger>
+      )}
       <DialogContent className="sm:max-w-[500px]">
         <DialogHeader>
           <DialogTitle>Mark Attendance</DialogTitle>
